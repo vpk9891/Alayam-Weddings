@@ -14,11 +14,11 @@ export const Footer: React.FC = () => {
           {/* Brand Summary */}
           <div className="md:col-span-2 space-y-4">
             <a href="/" className="font-serif text-2xl font-semibold text-[#231A16] block">
-              Alayam Weddings
+              Alayam Weddings Pvt. Ltd.
             </a>
 
             <p className="text-xs sm:text-sm text-[#4A3B33] leading-relaxed max-w-md">
-              An all-in-one digital wedding and complete event management platform—offering curated venues, AI decor previews, itemised upfront pricing, and dedicated in-house execution across Bengaluru and South India.
+              An all-in-one digital wedding and complete event management platform by Alayam Weddings Pvt. Ltd.—offering curated venues, AI decor previews, itemised upfront pricing, and dedicated in-house execution across Bengaluru and South India.
             </p>
 
             <a
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Legal & Back to Top */}
         <div className="pt-8 border-t border-[#E7DCCB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E5B50]">
-          <span>© {new Date().getFullYear()} Alayam Weddings. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Alayam Weddings Pvt. Ltd. All rights reserved.</span>
 
           <div className="flex items-center gap-6">
             <a

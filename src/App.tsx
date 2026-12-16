@@ -1,135 +1,62 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { WhyAssistedSection } from './components/WhyAssistedSection';
-import { SelectedVenuesSection } from './components/SelectedVenuesSection';
-import { OneStopServicesSection, EVENT_SERVICES } from './components/OneStopServicesSection';
-import { SignatureOnboardingSection } from './components/SignatureOnboardingSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+import { HowItWorksSection } from './components/HowItWorksSection';
+import { AppWalkthroughSection } from './components/AppWalkthroughSection';
+import { ComparisonSection } from './components/ComparisonSection';
+import { RegionalTrustSection } from './components/RegionalTrustSection';
 import { Footer } from './components/Footer';
-import { RazorpayCheckoutModal } from './components/RazorpayCheckoutModal';
-import { Venue } from './data/venues';
-import { ShieldCheck, Phone } from 'lucide-react';
+import { WEB_APP_URL } from './data/alayamData';
 
 export default function App() {
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
-  const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
-  const [selectedServices, setSelectedServices] = useState<string[]>([
-    'Venue Curation',
-    'Decor & Mandap',
-    'Catering',
-    'Photography'
-  ]);
-
-  const handleOpenPaymentModal = (venue?: Venue | null) => {
-    setSelectedVenue(venue || null);
-    setIsPaymentModalOpen(true);
-  };
-
-  const handleToggleService = (serviceLabel: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(serviceLabel)
-        ? prev.filter((item) => item !== serviceLabel)
-        : [...prev, serviceLabel]
-    );
-  };
-
-  const handleSelectAllServices = () => {
-    if (selectedServices.length === EVENT_SERVICES.length) {
-      setSelectedServices(['Venue Curation']);
-    } else {
-      setSelectedServices(EVENT_SERVICES.map((s) => s.shortLabel));
-    }
-  };
-
-  const handleExploreVenues = () => {
-    const el = document.getElementById('venues');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#221C18] flex flex-col font-sans selection:bg-[#C5A869]/30 selection:text-[#221C18]">
-      {/* Top Bar matching Aurum luxury aesthetic */}
-      <Navbar onOpenPaymentModal={() => handleOpenPaymentModal()} />
+    <div className="min-h-screen bg-[#FBF8F3] text-[#231A16] flex flex-col font-sans selection:bg-[#5A182E]/15 selection:text-[#5A182E] pb-16 lg:pb-0">
+      {/* Sticky 3-zone Top Navigation */}
+      <Navbar />
 
-      {/* Main Clean Conversion Landing Page */}
+      {/* Main Cohesive Editorial Flow */}
       <main className="flex-1">
-        {/* 1. Hero Section with direct ₹2,999 Razorpay CTA */}
-        <Hero
-          onOpenPaymentModal={() => handleOpenPaymentModal()}
-          onExploreVenues={handleExploreVenues}
-        />
+        {/* 1. Hero Section with Web App Preview Mockup */}
+        <Hero />
 
-        {/* 2. Importance of Assisted Venue Curation & Market Scarcity */}
-        <WhyAssistedSection
-          onOpenPaymentModal={() => handleOpenPaymentModal()}
-        />
+        {/* 2. Interactive 4-Step "How Alayam Weddings Works" */}
+        <HowItWorksSection />
 
-        {/* 3. Selected Venues (styled like Selected Works in reference) */}
-        <SelectedVenuesSection
-          onSelectVenueForPayment={(venue) => handleOpenPaymentModal(venue)}
-        />
+        {/* 3. Interactive Web App Preview / Walkthrough */}
+        <AppWalkthroughSection />
 
-        {/* 4. One-Stop End-to-End Event Management Services */}
-        <OneStopServicesSection
-          selectedServices={selectedServices}
-          onToggleService={handleToggleService}
-          onSelectAllServices={handleSelectAllServices}
-          onProceedWithServices={() => handleOpenPaymentModal()}
-        />
+        {/* 4. Why Alayam vs. Traditional Planning */}
+        <ComparisonSection />
 
-        {/* 5. Signature ₹2,999 Onboarding Section (From User Deck Page 7) */}
-        <SignatureOnboardingSection
-          onOpenPaymentModal={() => handleOpenPaymentModal()}
-        />
-
-        {/* 6. Client Testimonials (styled like Aurum reference) */}
-        <TestimonialsSection />
+        {/* 5. Regional Roots & Trust + Final CTA */}
+        <RegionalTrustSection />
       </main>
 
-      {/* Footer */}
-      <Footer onOpenPaymentModal={() => handleOpenPaymentModal()} />
+      {/* Editorial Footer */}
+      <Footer />
 
-      {/* Sticky Mobile Quick Razorpay Action Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#E8DEC8] px-4 py-2.5 flex items-center justify-between gap-3 shadow-xl">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-1.5 text-xs text-[#221C18] font-bold font-mono tabular-nums">
-            <span>₹2,999</span>
-            <span className="text-[10px] text-[#9B783E] font-normal uppercase">Onboarding</span>
+      {/* Compact Mobile Bottom CTA Bar (under 15% mobile viewport height) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF8F3]/95 backdrop-blur-md border-t border-[#E7DCCB] px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-xs font-semibold text-[#231A16] truncate">
+            Alayam Web App
           </div>
-          <span className="text-[10px] text-[#25D366] flex items-center gap-1 font-semibold">
-            <ShieldCheck className="w-3 h-3" />
-            100% Refundable
-          </span>
+          <div className="text-[11px] text-[#6E5B50] truncate">
+            Bengaluru · Itemised pricing
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="tel:+919741885957"
-            className="p-2.5 rounded bg-white border border-[#E8DEC8] text-[#9B783E]"
-            aria-label="Call Alayam"
-          >
-            <Phone className="w-4 h-4" />
-          </a>
-          <button
-            onClick={() => handleOpenPaymentModal()}
-            className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white gold-gradient-bg rounded shadow cursor-pointer"
-          >
-            Pay with Razorpay
-          </button>
-        </div>
+        <a
+          href={WEB_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2.5 text-xs font-semibold text-[#FFFDF9] bg-[#5A182E] rounded-md inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
+          <span>Launch App</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#D8B06B]" />
+        </a>
       </div>
-
-      {/* Official Razorpay Checkout Modal */}
-      <RazorpayCheckoutModal
-        isOpen={isPaymentModalOpen}
-        onClose={() => setIsPaymentModalOpen(false)}
-        selectedVenue={selectedVenue}
-        selectedServices={selectedServices}
-        onToggleService={handleToggleService}
-      />
     </div>
   );
 }

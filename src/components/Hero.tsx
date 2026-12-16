@@ -1,126 +1,173 @@
-import React from 'react';
-import { ShieldCheck, ArrowRight, Clock, Star, Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { AI_DECOR_THEMES, WALKTHROUGH_VENUES, WEB_APP_URL } from '../data/alayamData';
 
-interface HeroProps {
-  onOpenPaymentModal: () => void;
-  onExploreVenues: () => void;
-}
+export const Hero: React.FC = () => {
+  const [heroThemeIndex, setHeroThemeIndex] = useState(0);
+  const activeTheme = AI_DECOR_THEMES[heroThemeIndex];
+  const featuredVenue = WALKTHROUGH_VENUES[0];
+  const venueSavings = featuredVenue.rackRate - featuredVenue.alayamRate;
 
-export const Hero: React.FC<HeroProps> = ({ onOpenPaymentModal, onExploreVenues }) => {
   return (
-    <section className="relative overflow-hidden bg-[#FAF7F2] pt-12 pb-20 lg:pt-20 lg:pb-28">
-      {/* Decorative Silk & Golden Flow Ambient Backdrop */}
-      <div className="absolute inset-0 pointer-events-none opacity-40">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-gradient-to-b from-[#EAE2D3] via-[#F4EFE6] to-transparent blur-3xl rounded-full" />
-        <div className="absolute top-12 right-0 w-[400px] h-[400px] bg-[#E2CCA0]/30 blur-3xl rounded-full" />
-      </div>
+    <section className="relative bg-[#FBF8F3] pt-14 pb-20 lg:pt-24 lg:pb-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Editorial Proposition */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-3xl mx-auto space-y-6"
+        >
+          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#A94F32]">
+            Bengaluru · South India
+          </p>
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-        {/* Subtle Luxury Kicker */}
-        <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#E8DEC8] text-[#9B783E] text-xs font-medium tracking-[0.2em] uppercase silk-shadow">
-          <span>South India's One-Stop Wedding & Venue House</span>
-        </div>
-
-        {/* Hero Title styled like the reference Aurum design */}
-        <div className="space-y-4">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif tracking-[0.08em] text-[#221C18] uppercase leading-[1.2]">
-            ELEVATE YOUR CELEBRATION.<br />
-            <span className="font-light italic font-serif text-[#B89552]">
-              BEGIN WITH THE RIGHT VENUE.
-            </span>
+          <h1
+            className="font-serif font-medium text-[#231A16] tracking-tight leading-[1.08]"
+            style={{ fontSize: 'clamp(2.5rem, 4.6vw, 4rem)' }}
+          >
+            Plan and book your complete wedding in one single web app.
           </h1>
 
-          <p className="text-base sm:text-lg text-[#68574B] max-w-2xl mx-auto font-light leading-relaxed">
-            Good wedding venues are fiercely competitive and get booked 9–12 months in advance. We lock your priority venue first, then orchestrate Decor, Catering, Photography, DJ, Makeup, and RSVP end-to-end under one roof.
+          <p className="text-base sm:text-lg text-[#4A3B33] leading-relaxed max-w-2xl mx-auto font-normal">
+            Browse curated venues with negotiated savings, preview AI decor directly on real spaces, and book in-house execution transparently on{' '}
+            <span className="text-[#5A182E] font-medium">app.alayamweddings.in</span>.
           </p>
-        </div>
 
-        {/* Central High-Converting ₹2,999 Razorpay Action Card */}
-        <div className="max-w-xl mx-auto p-6 sm:p-8 bg-white border border-[#E8DEC8] rounded-xl silk-shadow relative space-y-6">
-          <div className="space-y-2">
-            <span className="text-[11px] font-semibold tracking-[0.25em] text-[#9B783E] uppercase block">
-              VENUE CURATION ONBOARDING
-            </span>
-            <div className="flex items-baseline justify-center gap-2">
-              <span className="text-5xl sm:text-6xl font-serif font-bold text-[#221C18] font-mono tabular-nums">
-                ₹2,999
-              </span>
-            </div>
-            
-            <div className="inline-block pt-1">
-              <span className="px-3.5 py-1 rounded-full bg-[#F5EFE6] border border-[#E8DEC8] text-[#9B783E] text-xs font-semibold tracking-wider uppercase">
-                100% REFUNDABLE ON VENUE BOOKING
-              </span>
-            </div>
-            
-            <p className="text-xs text-[#8C7768] font-light">
-              Risk-free: Credited back directly against your venue invoice upon booking.
-            </p>
-          </div>
-
-          {/* Quick value checklist */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-xs text-[#4B3E35] border-y border-[#F4EFE6] py-3.5">
-            <div className="flex items-center gap-2">
-              <Check className="w-3.5 h-3.5 text-[#B89552] shrink-0" />
-              <span>Priority date holds at 85+ venues</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-3.5 h-3.5 text-[#B89552] shrink-0" />
-              <span>Save ₹2L–₹4L in negotiated rates</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-3.5 h-3.5 text-[#B89552] shrink-0" />
-              <span>Accompanied private site audits</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-3.5 h-3.5 text-[#B89552] shrink-0" />
-              <span>One-stop Decor, Catering, DJ & Photo</span>
-            </div>
-          </div>
-
-          {/* Razorpay Primary Pay Button */}
-          <div className="space-y-3 pt-1">
-            <button
-              onClick={onOpenPaymentModal}
-              className="w-full py-4 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase text-white gold-gradient-bg rounded hover:brightness-105 shadow-md shadow-[#B89552]/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
+          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-5">
+            <a
+              href={WEB_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-8 py-4 text-sm font-semibold text-[#FFFDF9] bg-[#5A182E] hover:bg-[#451122] rounded-md transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
             >
-              <span>Pay ₹2,999 with Razorpay</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <span>Plan & Book Your Wedding on the App</span>
+              <ArrowUpRight className="w-4 h-4 text-[#D8B06B]" />
+            </a>
 
-            <div className="flex items-center justify-center gap-3 text-[11px] text-[#8C7768]">
-              <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#B89552]" />
-                Razorpay Secure
+            <a
+              href="#how-it-works"
+              className="text-sm font-medium text-[#4A3B33] hover:text-[#5A182E] underline underline-offset-4 decoration-[#C59648]/60 transition-colors whitespace-nowrap"
+            >
+              See how it works
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Expansive, Uncluttered Web App Visual Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-14 lg:mt-16"
+        >
+          <div className="rounded-2xl overflow-hidden border border-[#E5DAC8] bg-white editorial-shadow">
+            {/* Subtle App Address Bar */}
+            <div className="px-5 py-3 border-b border-[#EFE6D8] flex items-center justify-between gap-4 text-xs text-[#6E5B50]">
+              <span className="font-mono text-[#5A182E]">app.alayamweddings.in</span>
+              <span className="hidden sm:inline">
+                AI Decor Preview · {featuredVenue.name}
               </span>
-              <span>·</span>
-              <span>Instant UPI (GPay/PhonePe) & Cards</span>
-              <span>·</span>
-              <span>100% Refundable</span>
+              <span className="font-mono text-[#A94F32] tabular-nums">
+                Save ₹{venueSavings.toLocaleString('en-IN')} on venue
+              </span>
+            </div>
+
+            {/* Clean Unobstructed 16:9 Venue + AI Decor Stage */}
+            <div className="relative aspect-16/9 sm:aspect-[16/8.5] bg-[#F4EDE2] overflow-hidden">
+              <img
+                src={activeTheme.image}
+                alt={`${featuredVenue.name} — ${activeTheme.name}`}
+                className="w-full h-full object-cover transition-opacity duration-300"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+                <div className="space-y-1">
+                  <div className="text-xs text-[#E9D7B7]">
+                    {featuredVenue.area} · {featuredVenue.capacityRange}
+                  </div>
+                  <div className="font-serif text-xl sm:text-2xl font-medium">
+                    {featuredVenue.name} — {activeTheme.name}
+                  </div>
+                </div>
+
+                <div className="sm:text-right">
+                  <div className="text-[11px] text-[#E9D7B7]">Partner Venue + AI Decor</div>
+                  <div className="font-mono text-base sm:text-lg font-medium text-[#FFFDF9] tabular-nums">
+                    ₹{(featuredVenue.alayamRate + activeTheme.decorCost).toLocaleString('en-IN')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Minimal Segmented Theme Bar */}
+            <div className="px-5 py-3.5 bg-[#FFFDF9] border-t border-[#EFE6D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs text-[#6E5B50]">
+                Switch AI decor preview on this real venue:
+              </span>
+
+              <div className="flex items-center gap-1 bg-[#F4EDE2] p-1 rounded-lg overflow-x-auto">
+                {AI_DECOR_THEMES.map((theme, idx) => {
+                  const active = idx === heroThemeIndex;
+                  return (
+                    <button
+                      key={theme.id}
+                      type="button"
+                      onClick={() => setHeroThemeIndex(idx)}
+                      className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'bg-white text-[#5A182E] shadow-xs'
+                          : 'text-[#4A3B33] hover:text-[#231A16]'
+                      }`}
+                    >
+                      {theme.name}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Proof Strip */}
-        <div className="pt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs text-[#8C7768]">
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-base text-[#221C18] font-mono tabular-nums">85+</span>
-            <span>Audited Venues</span>
+        {/* Serene Editorial Proof Strip */}
+        <div className="mt-14 pt-10 border-t border-[#E5DAC8] grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#5A182E] font-mono tabular-nums">
+              85+
+            </div>
+            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
+              Audited Bengaluru venues
+            </div>
           </div>
-          <span className="text-[#E8DEC8] hidden sm:inline">|</span>
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-base text-[#221C18] font-mono tabular-nums">450+</span>
-            <span>Weddings Curated</span>
+
+          <div>
+            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#231A16] font-mono tabular-nums">
+              100%
+            </div>
+            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
+              Upfront itemised pricing
+            </div>
           </div>
-          <span className="text-[#E8DEC8] hidden sm:inline">|</span>
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-base text-[#221C18] font-mono tabular-nums">₹0 Net</span>
-            <span>Cost to Couples</span>
+
+          <div>
+            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#5A182E] font-mono tabular-nums">
+              1 RM
+            </div>
+            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
+              Dedicated Relationship Manager
+            </div>
           </div>
-          <span className="text-[#E8DEC8] hidden sm:inline">|</span>
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-base text-[#221C18] font-mono tabular-nums">4.9/5</span>
-            <span>Couple Rating</span>
+
+          <div>
+            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#231A16]">
+              In-House
+            </div>
+            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
+              Decor, photo, cinema & execution
+            </div>
           </div>
         </div>
       </div>

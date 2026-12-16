@@ -1,74 +1,66 @@
 import React, { useState } from 'react';
-import { Menu, X, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { WEB_APP_URL } from '../data/alayamData';
 
-interface NavbarProps {
-  onOpenPaymentModal: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenPaymentModal }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E8DEC8] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-        {/* Left Nav (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.15em] font-medium text-[#4B3E35]">
-          <a href="#why-assisted" className="hover:text-[#B89552] transition-colors whitespace-nowrap">
-            Why Assisted
+    <header className="sticky top-0 z-40 w-full bg-[#FBF8F3]/95 backdrop-blur-md border-b border-[#E7DCCB]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a
+          href="/"
+          className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#231A16] hover:text-[#5A182E] transition-colors whitespace-nowrap shrink-0"
+        >
+          Alayam Weddings
+        </a>
+
+        {/* Zone 2: 4 concise single-line navigation links */}
+        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#4A3B33]">
+          <a
+            href="#how-it-works"
+            className="hover:text-[#5A182E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            How It Works
           </a>
-          <a href="#venues" className="hover:text-[#B89552] transition-colors whitespace-nowrap">
-            Selected Venues
+          <a
+            href="#app-walkthrough"
+            className="hover:text-[#5A182E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            App Preview
+          </a>
+          <a
+            href="#why-alayam"
+            className="hover:text-[#5A182E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Why Alayam
+          </a>
+          <a
+            href="#south-india"
+            className="hover:text-[#5A182E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            South India
           </a>
         </nav>
 
-        {/* Brand Center Wordmark */}
-        <a 
-          href="/" 
-          className="text-center group flex flex-col items-center justify-center shrink-0"
-        >
-          <span className="text-xl sm:text-2xl font-cinzel font-semibold tracking-[0.25em] text-[#221C18] group-hover:text-[#B89552] transition-colors">
-            ALAYAM
-          </span>
-          <span className="text-[10px] uppercase font-light tracking-[0.35em] text-[#B89552] -mt-0.5">
-            WEDDINGS
-          </span>
-        </a>
-
-        {/* Right Nav (Desktop) */}
-        <div className="hidden lg:flex items-center gap-7">
-          <nav className="flex items-center gap-7 text-xs uppercase tracking-[0.15em] font-medium text-[#4B3E35]">
-            <a href="#services" className="hover:text-[#B89552] transition-colors whitespace-nowrap">
-              Services
-            </a>
-            <a href="#onboarding" className="hover:text-[#B89552] transition-colors whitespace-nowrap">
-              The ₹2,999 Step
-            </a>
-            <a href="#reviews" className="hover:text-[#B89552] transition-colors whitespace-nowrap">
-              Reviews
-            </a>
-          </nav>
-
-          <button
-            onClick={onOpenPaymentModal}
-            className="px-5 py-2.5 text-xs font-semibold tracking-[0.15em] uppercase text-white gold-gradient-bg rounded-sm hover:brightness-105 shadow-sm transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+        {/* Zone 3: 1 primary action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href={WEB_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#FFFDF9] bg-[#5A182E] hover:bg-[#451122] rounded-md transition-colors whitespace-nowrap shrink-0 shadow-sm"
           >
-            <span>Pay ₹2,999</span>
-            <span className="text-[10px] opacity-90 font-light">(100% Refundable)</span>
-          </button>
-        </div>
+            <span>Launch Web App</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#D8B06B]" />
+          </a>
 
-        {/* Mobile menu trigger */}
-        <div className="flex lg:hidden items-center gap-2.5">
           <button
-            onClick={onOpenPaymentModal}
-            className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white gold-gradient-bg rounded-sm cursor-pointer"
-          >
-            Pay ₹2,999
-          </button>
-          <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#221C18] hover:text-[#B89552]"
-            aria-label="Toggle navigation"
+            className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#231A16] hover:text-[#5A182E] transition-colors cursor-pointer"
+            aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -77,54 +69,48 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPaymentModal }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FAF7F2] border-b border-[#E8DEC8] px-6 py-6 space-y-4">
-          <div className="flex flex-col space-y-3 text-xs uppercase tracking-widest text-[#342B24]">
-            <a 
-              href="#why-assisted" 
+        <div className="lg:hidden bg-[#FBF8F3] border-b border-[#E7DCCB] px-6 py-5 space-y-4">
+          <nav className="flex flex-col space-y-3 text-sm font-medium text-[#4A3B33]">
+            <a
+              href="#how-it-works"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#B89552]"
+              className="py-1.5 hover:text-[#5A182E]"
             >
-              Why Assisted Venue Curation
+              How It Works
             </a>
-            <a 
-              href="#venues" 
+            <a
+              href="#app-walkthrough"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#B89552]"
+              className="py-1.5 hover:text-[#5A182E]"
             >
-              Selected Venues
+              App Preview
             </a>
-            <a 
-              href="#services" 
+            <a
+              href="#why-alayam"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#B89552]"
+              className="py-1.5 hover:text-[#5A182E]"
             >
-              End-to-End Services
+              Why Alayam
             </a>
-            <a 
-              href="#onboarding" 
+            <a
+              href="#south-india"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#B89552] text-[#B89552] font-semibold"
+              className="py-1.5 hover:text-[#5A182E]"
             >
-              Pay ₹2,999 Onboarding (100% Refundable)
+              South India
             </a>
-            <a 
-              href="#reviews" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#B89552]"
-            >
-              Client Testimonials
-            </a>
-          </div>
+          </nav>
 
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenPaymentModal();
-            }}
-            className="w-full py-3 text-center text-xs font-semibold uppercase tracking-widest text-white gold-gradient-bg rounded-sm cursor-pointer shadow-sm"
+          <a
+            href={WEB_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full py-3 px-4 text-center text-xs font-semibold tracking-wide text-[#FFFDF9] bg-[#5A182E] hover:bg-[#451122] rounded-md flex items-center justify-center gap-2"
           >
-            Pay ₹2,999 via Razorpay
-          </button>
+            <span>Plan & Book Your Wedding on the App</span>
+            <ArrowUpRight className="w-4 h-4 text-[#D8B06B]" />
+          </a>
         </div>
       )}
     </header>

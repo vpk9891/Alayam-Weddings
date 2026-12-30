@@ -1,174 +1,212 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { AI_DECOR_THEMES, WALKTHROUGH_VENUES, WEB_APP_URL } from '../data/alayamData';
+import {
+  MapPin,
+  CalendarDays,
+  Sparkles,
+  MailOpen,
+  CheckCircle2,
+  Home,
+  Search,
+  Heart,
+  Users
+} from 'lucide-react';
+import { HERO_IMAGE, PLAY_STORE_URL, WEDDING_SERVICES } from '../data/alayamData';
+import { GooglePlayIcon, AppleIcon } from './AppStoreIcons';
 
 export const Hero: React.FC = () => {
-  const [heroThemeIndex, setHeroThemeIndex] = useState(0);
-  const activeTheme = AI_DECOR_THEMES[heroThemeIndex];
-  const featuredVenue = WALKTHROUGH_VENUES[0];
-  const venueSavings = featuredVenue.rackRate - featuredVenue.alayamRate;
+  const featuredVenueImg = WEDDING_SERVICES[0].image;
+  const decorImg = WEDDING_SERVICES[3].image;
 
   return (
-    <section className="relative bg-[#FBF8F3] pt-14 pb-20 lg:pt-24 lg:pb-28">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Proposition */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-6"
-        >
-          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#A94F32]">
-            Bengaluru · South India
-          </p>
+    <section
+      id="home"
+      className="relative overflow-hidden bg-[#2B1B22] min-h-[760px] lg:min-h-[820px] flex items-center"
+    >
+      {/* Full-bleed Luxury Indian Wedding Photography Background */}
+      <img
+        src={HERO_IMAGE}
+        alt="Grand South Indian heritage palace wedding ceremony at golden hour"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+        referrerPolicy="no-referrer"
+      />
+      {/* Rich Maroon & Charcoal Editorial Scrim for high-contrast legibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2B1B22]/90 via-[#5B0F2B]/72 to-[#2B1B22]/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2B1B22]/70 via-transparent to-[#2B1B22]/30" />
 
-          <h1
-            className="font-serif font-medium text-[#231A16] tracking-tight leading-[1.08]"
-            style={{ fontSize: 'clamp(2.5rem, 4.6vw, 4rem)' }}
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Hero Editorial Headline & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-7 text-center lg:text-left"
           >
-            Plan and book your complete wedding in one single web app.
-          </h1>
+            <p className="text-[12px] sm:text-[13px] font-medium tracking-[0.22em] uppercase text-[#E8D8B8]">
+              Bengaluru · Luxury Wedding Technology
+            </p>
 
-          <p className="text-base sm:text-lg text-[#4A3B33] leading-relaxed max-w-2xl mx-auto font-normal">
-            Browse curated venues with negotiated savings, preview AI decor directly on real spaces, and book in-house execution transparently on{' '}
-            <span className="text-[#5A182E] font-medium">app.alayamweddings.in</span>.
-          </p>
+            <h1 className="font-serif font-semibold text-[#FFFDF7] text-[38px] sm:text-[50px] lg:text-[64px] leading-[1.08] tracking-[-0.015em]">
+              Your Entire Wedding. One Beautiful App.
+            </h1>
 
-          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a
-              href={WEB_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 text-sm font-semibold text-[#FFFDF9] bg-[#5A182E] hover:bg-[#451122] rounded-md transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
-            >
-              <span>Plan & Book Your Wedding on the App</span>
-              <ArrowUpRight className="w-4 h-4 text-[#D8B06B]" />
-            </a>
+            <p className="font-editorial text-[21px] sm:text-[24px] leading-[1.45] text-[#F8EEF0] max-w-2xl mx-auto lg:mx-0">
+              From booking your dream venue to managing invitations and RSVPs, plan your complete wedding effortlessly with Alayam Weddings.
+            </p>
 
-            <a
-              href="#how-it-works"
-              className="text-sm font-medium text-[#4A3B33] hover:text-[#5A182E] underline underline-offset-4 decoration-[#C59648]/60 transition-colors whitespace-nowrap"
-            >
-              See how it works
-            </a>
-          </div>
-        </motion.div>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-8 py-4 text-[15px] font-medium text-[#FFFDF7] bg-[#5B0F2B] hover:bg-[#430A1F] border border-[#C9A227]/60 rounded-[8px] transition-colors inline-flex items-center justify-center gap-2.5 whitespace-nowrap shadow-md"
+              >
+                <GooglePlayIcon className="w-4 h-4 text-[#C9A227]" />
+                <span>Download the App</span>
+              </a>
 
-        {/* Expansive, Uncluttered Web App Visual Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 lg:mt-16"
-        >
-          <div className="rounded-2xl overflow-hidden border border-[#E5DAC8] bg-white editorial-shadow">
-            {/* Subtle App Address Bar */}
-            <div className="px-5 py-3 border-b border-[#EFE6D8] flex items-center justify-between gap-4 text-xs text-[#6E5B50]">
-              <span className="font-mono text-[#5A182E]">app.alayamweddings.in</span>
-              <span className="hidden sm:inline">
-                AI Decor Preview · {featuredVenue.name}
-              </span>
-              <span className="font-mono text-[#A94F32] tabular-nums">
-                Save ₹{venueSavings.toLocaleString('en-IN')} on venue
-              </span>
+              <a
+                href="#how-it-works"
+                className="w-full sm:w-auto px-8 py-4 text-[15px] font-semibold text-[#5B0F2B] bg-[#C9A227] hover:bg-[#d8b33b] rounded-[8px] transition-colors inline-flex items-center justify-center whitespace-nowrap shadow-md"
+              >
+                Explore How It Works
+              </a>
             </div>
 
-            {/* Clean Unobstructed 16:9 Venue + AI Decor Stage */}
-            <div className="relative aspect-16/9 sm:aspect-[16/8.5] bg-[#F4EDE2] overflow-hidden">
-              <img
-                src={activeTheme.image}
-                alt={`${featuredVenue.name} — ${activeTheme.name}`}
-                className="w-full h-full object-cover transition-opacity duration-300"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-[13px] text-[#E8D8B8]">
+              <span>Available on Google Play for Android</span>
+              <span aria-hidden="true" className="text-[#C9A227]">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <AppleIcon className="w-3.5 h-3.5 text-[#E8D8B8]" />
+                <span>iOS — Coming Soon</span>
+              </span>
+            </div>
+          </motion.div>
 
-              <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-                <div className="space-y-1">
-                  <div className="text-xs text-[#E9D7B7]">
-                    {featuredVenue.area} · {featuredVenue.capacityRange}
+          {/* Right: Realistic Smartphone Mockup of the Alayam Weddings App */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-[300px] sm:w-[320px] rounded-[42px] bg-[#1E1217] p-3 border-[3px] border-[#C9A227]/55 phone-shadow">
+              {/* Dynamic Notch */}
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-[#1E1217] rounded-b-2xl z-20" />
+
+              {/* Screen Surface */}
+              <div className="relative bg-[#FFFDF7] rounded-[32px] overflow-hidden text-[#2B1B22]">
+                {/* App Top Bar */}
+                <div className="pt-8 pb-3 px-4 bg-[#5B0F2B] text-[#FFFDF7]">
+                  <div className="flex items-center justify-between text-[11px] text-[#E8D8B8] mb-2">
+                    <span>9:41</span>
+                    <span className="tracking-wide">Alayam Weddings</span>
+                    <span>Bengaluru</span>
                   </div>
-                  <div className="font-serif text-xl sm:text-2xl font-medium">
-                    {featuredVenue.name} — {activeTheme.name}
+                  <div className="font-serif text-[18px] leading-snug">
+                    Namaskara, Ananya &amp; Rohit
+                  </div>
+                  <div className="text-[11px] text-[#E8D8B8] mt-0.5">
+                    Muhurtham in 94 days · 320 Guests
+                  </div>
+                </div>
+
+                {/* App Body */}
+                <div className="p-3.5 space-y-3 bg-[#FFFDF7]">
+                  {/* Shortlisted Venue Preview Card */}
+                  <div className="rounded-xl overflow-hidden border border-[#E8D8B8] bg-white">
+                    <div className="relative h-24">
+                      <img
+                        src={featuredVenueImg}
+                        alt="The Royal Pavilion Bengaluru inside the Alayam app"
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <div className="absolute bottom-2 left-2.5 right-2.5 text-white">
+                        <div className="text-[10px] text-[#E8D8B8]">Featured Venue</div>
+                        <div className="font-serif text-[13px] font-medium leading-tight">
+                          The Royal Pavilion
+                        </div>
+                      </div>
+                    </div>
+                    <div className="px-2.5 py-2 flex items-center justify-between text-[11px]">
+                      <span className="inline-flex items-center gap-1 text-[#2B1B22]/80">
+                        <MapPin className="w-3 h-3 text-[#C9A227]" />
+                        Palace Grounds
+                      </span>
+                      <span className="font-semibold text-[#5B0F2B]">Visit Scheduled</span>
+                    </div>
+                  </div>
+
+                  {/* Quick App Feature Grid */}
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="p-2.5 rounded-xl bg-[#F8EEF0] border border-[#E8D8B8]/70 space-y-1">
+                      <Sparkles className="w-3.5 h-3.5 text-[#5B0F2B]" />
+                      <div className="font-semibold text-[#5B0F2B]">AI Decor</div>
+                      <div className="text-[10px] text-[#2B1B22]/70">Preview themes</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#F8EEF0] border border-[#E8D8B8]/70 space-y-1">
+                      <CalendarDays className="w-3.5 h-3.5 text-[#5B0F2B]" />
+                      <div className="font-semibold text-[#5B0F2B]">Site Visit</div>
+                      <div className="text-[10px] text-[#2B1B22]/70">Sat · 11:00 AM</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E8D8B8] space-y-1">
+                      <MailOpen className="w-3.5 h-3.5 text-[#C9A227]" />
+                      <div className="font-semibold text-[#2B1B22]">Invitations</div>
+                      <div className="text-[10px] text-[#2B1B22]/70">320 cards sent</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E8D8B8] space-y-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#5B0F2B]" />
+                      <div className="font-semibold text-[#2B1B22]">RSVP Status</div>
+                      <div className="text-[10px] text-[#2B1B22]/70">248 confirmed</div>
+                    </div>
+                  </div>
+
+                  {/* Mini AI Decor Strip */}
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl border border-[#E8D8B8] bg-white">
+                    <img
+                      src={decorImg}
+                      alt="Temple marigold decor theme preview"
+                      className="w-11 h-11 rounded-lg object-cover shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold text-[#5B0F2B] truncate">
+                        Temple Malli &amp; Marigold
+                      </div>
+                      <div className="text-[10px] text-[#2B1B22]/70 truncate">
+                        Saved decor concept · Ready
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="sm:text-right">
-                  <div className="text-[11px] text-[#E9D7B7]">Partner Venue + AI Decor</div>
-                  <div className="font-mono text-base sm:text-lg font-medium text-[#FFFDF9] tabular-nums">
-                    ₹{(featuredVenue.alayamRate + activeTheme.decorCost).toLocaleString('en-IN')}
-                  </div>
+                {/* App Bottom Tab Bar */}
+                <div className="px-4 py-2.5 bg-[#FFFDF7] border-t border-[#E8D8B8] flex items-center justify-between text-[10px] text-[#2B1B22]/60">
+                  <span className="flex flex-col items-center gap-0.5 text-[#5B0F2B] font-medium">
+                    <Home className="w-3.5 h-3.5" />
+                    Home
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Search className="w-3.5 h-3.5" />
+                    Venues
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Heart className="w-3.5 h-3.5" />
+                    Decor
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Users className="w-3.5 h-3.5" />
+                    Guests
+                  </span>
                 </div>
               </div>
             </div>
-
-            {/* Minimal Segmented Theme Bar */}
-            <div className="px-5 py-3.5 bg-[#FFFDF9] border-t border-[#EFE6D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs text-[#6E5B50]">
-                Switch AI decor preview on this real venue:
-              </span>
-
-              <div className="flex items-center gap-1 bg-[#F4EDE2] p-1 rounded-lg overflow-x-auto">
-                {AI_DECOR_THEMES.map((theme, idx) => {
-                  const active = idx === heroThemeIndex;
-                  return (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      onClick={() => setHeroThemeIndex(idx)}
-                      className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'bg-white text-[#5A182E] shadow-xs'
-                          : 'text-[#4A3B33] hover:text-[#231A16]'
-                      }`}
-                    >
-                      {theme.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Serene Editorial Proof Strip */}
-        <div className="mt-14 pt-10 border-t border-[#E5DAC8] grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#5A182E] font-mono tabular-nums">
-              85+
-            </div>
-            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
-              Audited Bengaluru venues
-            </div>
-          </div>
-
-          <div>
-            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#231A16] font-mono tabular-nums">
-              100%
-            </div>
-            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
-              Upfront itemised pricing
-            </div>
-          </div>
-
-          <div>
-            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#5A182E] font-mono tabular-nums">
-              1 RM
-            </div>
-            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
-              Dedicated Relationship Manager
-            </div>
-          </div>
-
-          <div>
-            <div className="font-serif text-2xl sm:text-3xl font-medium text-[#231A16]">
-              In-House
-            </div>
-            <div className="text-xs sm:text-sm text-[#4A3B33] mt-1">
-              Decor, photo, cinema & execution
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

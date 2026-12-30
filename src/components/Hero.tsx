@@ -52,7 +52,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="font-editorial text-[21px] sm:text-[24px] leading-[1.45] text-[#F8EEF0] max-w-2xl mx-auto lg:mx-0">
-              From booking your dream venue to managing invitations and RSVPs, plan your complete wedding effortlessly with Alayam Weddings.
+              From booking your dream venue to sending digital invitations to guests and tracking RSVPs, plan your complete wedding effortlessly with Alayam Weddings.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -156,8 +156,8 @@ export const Hero: React.FC = () => {
                     </div>
                     <div className="p-2.5 rounded-xl bg-white border border-[#E8D8B8] space-y-1">
                       <MailOpen className="w-3.5 h-3.5 text-[#C9A227]" />
-                      <div className="font-semibold text-[#2B1B22]">Invitations</div>
-                      <div className="text-[10px] text-[#2B1B22]/70">320 cards sent</div>
+                      <div className="font-semibold text-[#2B1B22]">Digital Invites</div>
+                      <div className="text-[10px] text-[#2B1B22]/70">Sent to 320 guests</div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-white border border-[#E8D8B8] space-y-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#5B0F2B]" />

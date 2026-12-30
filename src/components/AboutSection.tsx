@@ -14,7 +14,7 @@ export const AboutSection: React.FC = () => {
               Tradition honoured with the clarity of modern technology.
             </h2>
             <p className="text-[16px] sm:text-[17px] text-[#2B1B22]/85 leading-[1.7] max-w-2xl">
-              Alayam Weddings Pvt. Ltd. brings together curated Bengaluru venues, assisted family visits, AI-assisted decor previews, trusted wedding services, invitations, and live RSVP tracking inside one refined mobile application—eliminating fragmented vendor calls and hidden costs.
+              Alayam Weddings Pvt. Ltd. brings together curated Bengaluru venues, assisted family visits, AI-assisted decor previews, trusted wedding services, digital invitations for guests, and live RSVP tracking inside one refined mobile application—eliminating fragmented vendor calls and hidden costs.
             </p>
           </div>
 

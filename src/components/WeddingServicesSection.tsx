@@ -17,7 +17,7 @@ export const WeddingServicesSection: React.FC = () => {
               Every Wedding Service, Curated Inside One App
             </h2>
             <p className="text-[16px] sm:text-[17px] text-[#2B1B22]/80">
-              From finding the right courtyard or palace to sending invitations and welcoming out-of-town guests, every service works in harmony under one roof.
+              From finding the right courtyard or palace to sending digital invitations to guests and welcoming out-of-town family, every service works in harmony under one roof.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export const WeddingServicesSection: React.FC = () => {
           </a>
         </div>
 
-        {/* 4-Column Editorial Card Grid (11 Services + Balanced 12th Invitation Card) */}
+        {/* 4-Column Editorial Card Grid (10 Services + Balanced 2-Column CTA Card) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {WEDDING_SERVICES.map((service) => (
             <a
@@ -69,17 +69,17 @@ export const WeddingServicesSection: React.FC = () => {
             </a>
           ))}
 
-          {/* Balanced 12th Slot: Deep Maroon App Invitation Card */}
-          <div className="flex flex-col justify-between bg-[#5B0F2B] text-[#FFFDF7] rounded-[14px] border border-[#C9A227]/60 p-6 sm:p-7 luxury-shadow">
+          {/* Balanced Wide Slot: Deep Maroon App Call-to-Action Card */}
+          <div className="sm:col-span-2 flex flex-col justify-between bg-[#5B0F2B] text-[#FFFDF7] rounded-[14px] border border-[#C9A227]/60 p-7 sm:p-9 luxury-shadow">
             <div className="space-y-4">
               <p className="text-[12px] tracking-[0.2em] uppercase text-[#C9A227]">
                 One App Experience
               </p>
-              <h3 className="font-serif text-[24px] font-medium text-[#FFFDF7] leading-snug">
+              <h3 className="font-serif text-[26px] sm:text-[30px] font-medium text-[#FFFDF7] leading-snug max-w-md">
                 Start planning your entire wedding effortlessly today.
               </h3>
-              <p className="font-editorial text-[19px] text-[#F8EEF0]/90 leading-relaxed">
-                Download Alayam Weddings on Android and bring venues, design, photography, catering, invitations, and RSVPs together.
+              <p className="font-editorial text-[20px] text-[#F8EEF0]/90 leading-relaxed max-w-lg">
+                Download Alayam Weddings on Android and bring venues, decor, photography, catering, digital guest invitations, and RSVPs together.
               </p>
             </div>
 

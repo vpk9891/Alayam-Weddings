@@ -6,7 +6,6 @@ import {
   FileCheck2,
   Sparkles,
   Camera,
-  MailOpen,
   Users,
   CheckCircle2,
   PartyPopper,
@@ -21,7 +20,6 @@ const STEP_ICONS = [
   FileCheck2,
   Sparkles,
   Camera,
-  MailOpen,
   Users,
   CheckCircle2,
   PartyPopper
@@ -43,7 +41,7 @@ export const WeddingJourneySection: React.FC = () => {
             Your Complete Wedding Journey, Step by Step
           </h2>
           <p className="text-[16px] sm:text-[17px] text-[#2B1B22]/80 max-w-2xl mx-auto">
-            Ten thoughtfully connected milestones guided seamlessly inside the Alayam Weddings app—from first discovery to your celebration day.
+            Nine thoughtfully connected milestones guided seamlessly inside the Alayam Weddings app—from first discovery to your celebration day.
           </p>
         </div>
 
@@ -90,20 +88,20 @@ export const WeddingJourneySection: React.FC = () => {
             <span className="h-px w-24 bg-[#C9A227]/50" />
           </div>
 
-          {/* Row 2: Steps 06 - 10 */}
-          <div className="relative">
+          {/* Row 2: Steps 06 - 09 */}
+          <div className="relative max-w-5xl mx-auto">
             <div
               aria-hidden="true"
-              className="absolute top-7 left-10 right-10 h-px bg-[#C9A227]/65"
+              className="absolute top-7 left-12 right-12 h-px bg-[#C9A227]/65"
             />
-            <div className="grid grid-cols-5 gap-6 relative z-10">
-              {WEDDING_JOURNEY_STEPS.slice(5, 10).map((step, idx) => {
+            <div className="grid grid-cols-4 gap-6 relative z-10">
+              {WEDDING_JOURNEY_STEPS.slice(5, 9).map((step, idx) => {
                 const Icon = STEP_ICONS[idx + 5];
                 return (
                   <div key={step.id} className="flex flex-col items-center text-center group">
                     <div
                       className={`w-14 h-14 rounded-full border flex items-center justify-center card-shadow transition-transform duration-200 group-hover:-translate-y-0.5 ${
-                        idx === 4
+                        idx === 3
                           ? 'bg-[#5B0F2B] border-[#C9A227] text-[#C9A227]'
                           : 'bg-[#FFFDF7] border-[#C9A227] text-[#5B0F2B]'
                       }`}

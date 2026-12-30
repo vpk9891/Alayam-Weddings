@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
             </a>
 
             <p className="text-[15px] text-[#F8EEF0]/85 leading-[1.7] max-w-md">
-              Alayam Weddings Pvt. Ltd. is a luxury Indian wedding technology brand bringing curated venues, assisted visits, AI decor previews, trusted wedding services, invitations, and RSVPs together in one elegant mobile application.
+              Alayam Weddings Pvt. Ltd. is a luxury Indian wedding technology brand bringing curated venues, assisted visits, AI decor previews, trusted wedding services, digital invitations for guests, and RSVPs together in one elegant mobile application.
             </p>
 
             <div className="text-[13px] text-[#E8D8B8]">

@@ -11,7 +11,6 @@ import aiDecorIvoryImg from '../assets/images/ai_decor_ivory_botanical_179722597
 import servicePhotographyImg from '../assets/images/service_photography_1798610488077.jpg';
 import serviceCinematographyImg from '../assets/images/service_cinematography_1798610485690.jpg';
 import serviceCateringImg from '../assets/images/service_catering_1798610486826.jpg';
-import serviceInvitationsImg from '../assets/images/service_invitations_1798610486723.jpg';
 import serviceTransportImg from '../assets/images/service_transport_1798610487286.jpg';
 
 export const PLAY_STORE_URL =
@@ -85,18 +84,10 @@ export const WEDDING_SERVICES: WeddingServiceItem[] = [
     category: 'Hospitality'
   },
   {
-    id: 'invitations',
-    title: 'Invitations',
-    description:
-      'Create elegant digital wedding invitations and event schedules to share instantly with family and friends from the app.',
-    image: serviceInvitationsImg,
-    category: 'Guests'
-  },
-  {
     id: 'guest-management',
     title: 'Guest Management',
     description:
-      'Organize family lists, room allotments, meal preferences, and function invites cleanly without messy spreadsheets.',
+      'Organize family lists, room allotments, meal preferences, and send digital invitations directly to guests using the app.',
     image: vedicMantapaImg,
     category: 'Guests'
   },
@@ -132,10 +123,9 @@ export const WEDDING_JOURNEY_STEPS: WeddingJourneyStep[] = [
   { number: '04', id: 'booking', title: 'Venue Booking', shortDesc: 'Lock preferred tariffs' },
   { number: '05', id: 'decoration', title: 'Decoration', shortDesc: 'AI decor on real spaces' },
   { number: '06', id: 'photo-catering', title: 'Photography & Catering', shortDesc: 'Lock creative & feast' },
-  { number: '07', id: 'invitations', title: 'Invitations', shortDesc: 'Send digital suites' },
-  { number: '08', id: 'guest-mgmt', title: 'Guest Management', shortDesc: 'Rooms & event lists' },
-  { number: '09', id: 'rsvp', title: 'RSVP', shortDesc: 'Track confirmations' },
-  { number: '10', id: 'celebration', title: 'Wedding Celebration', shortDesc: 'Seamless ground flow' }
+  { number: '07', id: 'guest-mgmt', title: 'Guest Management', shortDesc: 'Send digital invites & rooms' },
+  { number: '08', id: 'rsvp', title: 'RSVP', shortDesc: 'Track confirmations' },
+  { number: '09', id: 'celebration', title: 'Wedding Celebration', shortDesc: 'Seamless ground flow' }
 ];
 
 export interface AiDecorTheme {
@@ -244,22 +234,17 @@ export const APP_SHOWCASE_SCREENS: AppShowcaseScreen[] = [
     highlights: ['Candid & ritual coverage teams', 'Pre-wedding & sangeet reels', 'Aligned to ceremony timeline']
   },
   {
-    id: 'invitations',
-    label: 'Invitations',
-    title: 'Design & share graceful digital invitations',
-    description:
-      'Send tailored event cards with venue directions, dress notes, and function timings directly to every family group from your phone.',
-    image: serviceInvitationsImg,
-    highlights: ['Multi-function digital cards', 'Embedded map & schedule details', 'One-tap WhatsApp sharing']
-  },
-  {
     id: 'guest-management',
     label: 'Guest Management',
-    title: 'Organize family lists, rooms, and transport',
+    title: 'Organize guests & send digital invitations in the app',
     description:
-      'Keep bride and groom guest lists tidy with room allocations, airport pickup notes, and event-level access in one place.',
+      'Keep bride and groom guest lists tidy, send digital invitations directly to guests through the app, and manage room allocations and pickup notes in one place.',
     image: serviceTransportImg,
-    highlights: ['Function-wise guest grouping', 'Room & shuttle assignment notes', 'Family coordinator visibility']
+    highlights: [
+      'Send digital invitations to guests in-app',
+      'Function-wise guest grouping & room notes',
+      'Family coordinator visibility'
+    ]
   },
   {
     id: 'rsvp-tracking',
@@ -330,7 +315,7 @@ export const ABOUT_HIGHLIGHTS = [
     label: 'Audited Bengaluru Venues'
   },
   {
-    value: '11',
+    value: '10',
     label: 'Integrated Wedding Services'
   },
   {

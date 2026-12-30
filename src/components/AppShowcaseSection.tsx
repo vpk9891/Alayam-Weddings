@@ -49,7 +49,7 @@ export const AppShowcaseSection: React.FC = () => {
             Inside the Alayam Weddings App
           </h2>
           <p className="text-[16px] sm:text-[17px] text-[#2B1B22]/80">
-            Explore eleven thoughtfully designed screens crafted to make planning your wedding calm, visual, and effortless from your phone.
+            Explore ten thoughtfully designed screens crafted to make planning your wedding calm, visual, and effortless from your phone.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const AppShowcaseSection: React.FC = () => {
                       <span>9:41</span>
                       <span>Alayam Weddings</span>
                       <span className="tabular-nums">
-                        {String(activeIndex + 1).padStart(2, '0')}/11
+                        {String(activeIndex + 1).padStart(2, '0')}/{APP_SHOWCASE_SCREENS.length}
                       </span>
                     </div>
                     <div className="font-serif text-[19px] leading-tight">

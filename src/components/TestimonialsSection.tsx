@@ -14,7 +14,7 @@ export const TestimonialsSection: React.FC = () => {
             Recent Bengaluru Weddings Planned on Alayam
           </h2>
           <p className="text-[16px] sm:text-[17px] text-[#2B1B22]/80">
-            Hear how couples and families brought their venues, decor, invitations, and guest lists together effortlessly through the Alayam Weddings app.
+            Hear how couples and families brought their venues, decor, digital guest invitations, and RSVPs together effortlessly through the Alayam Weddings app.
           </p>
         </div>
 
